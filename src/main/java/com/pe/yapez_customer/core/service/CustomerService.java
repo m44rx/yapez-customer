@@ -1,26 +1,14 @@
 package com.pe.yapez_customer.core.service;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
-import org.springframework.stereotype.Service;
-
-import com.pe.yapez_customer.core.repository.CustomerRepository;
 import com.pe.yapez_customer.domain.entity.Customer;
 
-import lombok.RequiredArgsConstructor;
+public interface CustomerService {
 
-@Service
-@RequiredArgsConstructor
-public class CustomerService {
+    Page<Customer> getPageableCustomer(Pageable pageable);
 
-    private final CustomerRepository customerRepository;
-
-    public List<Customer> getAllCustomer() {
-        return customerRepository.findAll();
-    }
-
-    public Customer getCustomerById(Integer id) {
-        return customerRepository.findById(id).orElse(null);
-    }
+    Customer getCustomerById(Integer id);
 
 }
