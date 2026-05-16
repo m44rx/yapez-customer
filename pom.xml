@@ -69,7 +69,25 @@
 			<artifactId>datafaker</artifactId>
 			<version>2.1.0</version>
 		</dependency>
+
+				<!-- Observabilidad: Métricas para Prometheus -->
+		<dependency>
+			<groupId>io.micrometer</groupId>
+			<artifactId>micrometer-registry-prometheus</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<!-- Observabilidad: Trazas (OpenTelemetry) para Tempo -->
+		<dependency>
+			<groupId>io.micrometer</groupId>
+			<artifactId>micrometer-tracing-bridge-otel</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.opentelemetry</groupId>
+			<artifactId>opentelemetry-exporter-otlp</artifactId>
+		</dependency>
+
 	</dependencies>
+	
 	<dependencyManagement>
 		<dependencies>
 			<dependency>
