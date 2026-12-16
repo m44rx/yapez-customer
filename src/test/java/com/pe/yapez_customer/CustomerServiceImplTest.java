@@ -81,4 +81,18 @@ class CustomerServiceImplTest {
         assertThat(result).isNull();
         verify(customerRepository).findById(customerId);
     }
+
+    @Test
+    void getPageableCustomer_whenThereAreNoCustomers_shouldReturnEmptyPage() {
+        // Arrange
+        Pageable pageable = PageRequest.of(0, 10);
+        when(customerRepository.findAll(pageable)).thenReturn(Page.empty(pageable));
+
+        // Act
+        Page<Customer> result = customerService.getPageableCustomer(pageable);
+
+        // Assert
+        assertThat(result).isEmpty();
+        verify(customerRepository).findAll(pageable);
+    }
 }
