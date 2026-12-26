@@ -26,6 +26,8 @@ import java.math.BigDecimal;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+// One persistence entity intentionally holds the customer's complete profile.
+@SuppressWarnings("PMD.TooManyFields")
 public class Customer {
     
     @Id

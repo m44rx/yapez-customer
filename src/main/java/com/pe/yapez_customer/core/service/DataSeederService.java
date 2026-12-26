@@ -63,7 +63,9 @@ public class DataSeederService {
 
         // Guardamos para obtener el ID generado por PostgreSQL
         Customer savedCustomer = customerRepository.save(customer);
-        log.info("[UPLOAD-INFO] Save customer: {}", savedCustomer.getId());
+        if (log.isInfoEnabled()) {
+            log.info("[UPLOAD-INFO] Save customer: {}", savedCustomer.getId());
+        }
 
         // 2. Crear y guardar Address (1 o 2 direcciones por cliente)
         int numAddresses = faker.number().numberBetween(1, 3);
@@ -81,7 +83,9 @@ public class DataSeederService {
             address.setLongitude(BigDecimal.valueOf(faker.number().randomDouble(6, -180, 180)));
             address.setIsDefault(i == 0); // La primera dirección será la default
             var saveAddressaddress = addressRepository.save(address);
-            log.info("[UPLOAD-INFO] Save customer address: {}", saveAddressaddress.getId());
+            if (log.isInfoEnabled()) {
+                log.info("[UPLOAD-INFO] Save customer address: {}", saveAddressaddress.getId());
+            }
         }
 
         // 3. Crear y guardar Reviews (0 a 3 reseñas aleatorias)
@@ -94,7 +98,9 @@ public class DataSeederService {
             review.setTitle(faker.lorem().sentence(3));
             review.setComment(faker.lorem().paragraph(2));
             var reviewSave = reviewRepository.save(review);
-            log.info("[UPLOAD-INFO] Save customer address: {}", reviewSave.getId());
+            if (log.isInfoEnabled()) {
+                log.info("[UPLOAD-INFO] Save customer review: {}", reviewSave.getId());
+            }
         }
         return savedCustomer;
     }
